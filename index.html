@@ -63,11 +63,11 @@ footer{padding-block:3rem 2rem;color:var(--soft)}
 </header>
 <section id="projects"><h2>Projects</h2><p class="sub">Selected work.</p><div class="grid" id="cards"></div></section>
 <section id="about"><h2>About me</h2><div class="grid">
-<div><p class="sub">I’m Elizabeth Aigbogie, a Full Stack Web Developer who builds web applications from the interface to the database. I work with JavaScript, React / Next.js, Tailwind CSS and Node.js. My projects include Emerald Buka, a food ordering website, and Success Luxury Hair, an online hair shop with salon bookings. With an academic background in paramedics, I also bring a perspective from healthcare to my work in technology.</p><a class="btn p" href="mailto:aigbogeelizabeth2001@gmail.com?subject=Resume%20request">Request my résumé</a></div>
+<div><p class="sub">I’m Elizabeth Aigbogie, a Full Stack Web Developer who builds web applications from the interface to the database. I work with JavaScript, React / Next.js, Tailwind CSS and Node.js. My projects include Emerald Buka, a food ordering website, and Success Luxury Hair, an online hair shop with salon bookings. With an academic background in paramedics, I also bring a perspective from healthcare to my work in technology.</p><a class="btn p" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=aigbogeelizabeth2001@gmail.com&amp;su=Resume%20request">Request my résumé</a></div>
 <div class="skills"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React / Next.js</span><span>Tailwind CSS</span><span>Node.js</span><span>Databases</span><span>Git &amp; GitHub</span></div></div></section>
 <section id="education"><h2>Education</h2><p class="sub">My academic background.</p><div class="grid"><article><h3>Paramedics</h3><p>Institute of Health Sciences and Technology, University of Benin Teaching Hospital</p></article></div></section>
 <section id="contact"><h2>Let’s talk</h2><p class="sub">aigbogeelizabeth2001@gmail.com</p><p class="sub"><a class="btn" href="https://github.com/aigbogieelizabeth2001-create" target="_blank" rel="noopener">View my GitHub</a> <a class="btn" href="https://www.linkedin.com/in/elizabeth-aigbogie-6a0829249" target="_blank" rel="noopener">Connect on LinkedIn</a></p>
-<form onsubmit="return false"><input id="who" placeholder="Your name" aria-label="Your name"><textarea id="msg" rows="4" placeholder="Your message" aria-label="Your message"></textarea><div><a class="btn p" id="send" href="mailto:aigbogeelizabeth2001@gmail.com">Open email draft</a></div></form></section>
+<form onsubmit="return false"><input id="who" placeholder="Your name" aria-label="Your name"><textarea id="msg" rows="4" placeholder="Your message" aria-label="Your message"></textarea><div><a class="btn p" id="send" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=aigbogeelizabeth2001@gmail.com">Send with Gmail</a> <a class="btn" id="alt" href="mailto:aigbogeelizabeth2001@gmail.com">Use another email app</a></div></form></section>
 <footer>© <span id="year"></span> Elizabeth Aigbogie</footer>
 </main>
 <script>
@@ -101,7 +101,9 @@ let cur="";all("section").forEach(s=>{if(s.getBoundingClientRect().top<innerHeig
 all("nav .l").forEach(a=>a.hash==="#"+cur?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))},{passive:true});
 $("#who").oninput=$("#msg").oninput=()=>{
 const n=$("#who").value.trim();
-$("#send").href="mailto:aigbogeelizabeth2001@gmail.com?subject="+encodeURIComponent("Portfolio enquiry"+(n?" from "+n:""))+"&body="+encodeURIComponent($("#msg").value)};
+const su=encodeURIComponent("Portfolio enquiry"+(n?" from "+n:"")),body=encodeURIComponent($("#msg").value);
+$("#send").href="https://mail.google.com/mail/?view=cm&fs=1&to=aigbogeelizabeth2001@gmail.com&su="+su+"&body="+body;
+$("#alt").href="mailto:aigbogeelizabeth2001@gmail.com?subject="+su+"&body="+body};
 const sk=$(".skills");
 if(!calm&&"IntersectionObserver" in window){sk.classList.add("wait");new IntersectionObserver(e=>{const x=e[e.length-1];if(x.intersectionRatio>=.2)sk.classList.replace("wait","go");else if(!x.isIntersecting)sk.classList.replace("go","wait")},{threshold:[0,.2]}).observe(sk)}
 </script>
